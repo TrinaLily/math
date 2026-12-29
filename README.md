@@ -1,14 +1,12 @@
+<p align="right"><strong>English</strong> | <a href="./README.zh-CN.md">简体中文</a></p>
+
 # The sharp simplex constant for counting affine lines
 
 [Read the anonymous preprint](paper/line-count.pdf) · [LaTeX source](paper/line-count.tex) · [Main Lean statements](LineCount.lean) · [Verification record](verification.txt)
 
-## 中文导读
+Make $n$ copies of a configuration of $n$ points. Move a different point in each copy to the same target, then count the distinct lines in each copy. How small can the average count be as a fraction of the original count?
 
-把原图复制成 $n$ 份，每份只把一个不同的点移到同一个目标位置。重新数直线，重合的直线只算一次。所有新图的平均直线数，最少能达到原图的几成？
-
-Kiss 和 Marichal 猜测，圆周上的点已经能使这个比例降到最低。论文证明，猜想恰好在 $2\le n\le 7$ 时成立。八个点就能给出反例。两条相交直线上各放四个点，交点留空。把任一点移到交点，直线数都从 18 降到 14，平均比例为 $7/9$，低于猜想给出的 $25/32$。
-
-[论文第 2 页](paper/line-count.pdf#page=2) 画出了这个反例。[Lean 主文件](LineCount.lean) 给出了任意维数 $q\ge 2$ 的最优常数和全部等号情形。下方列出验证命令和各定理对应的源文件。
+The conjectured minimum holds for two through seven points. With eight points the answer changes. Place four points on each of two intersecting lines, leaving the intersection empty. Moving any point to the intersection reduces the count from 18 to 14. The fraction $7/9$ falls just below the conjectured $25/32$. [Figure 1 in the paper](paper/line-count.pdf#page=2) shows which lines disappear.
 
 ## Main result
 
@@ -27,7 +25,7 @@ K_{n,q}^* =
 \left(n-2+\min\left\{\frac{2}{n},\frac{4}{\lfloor n^2/4\rfloor+2}\right\}\right)^{-1}.
 $$
 
-The conjectured value $(n-2+2/n)^{-1}$ holds exactly for $2\le n\le 7$. For the first counterexample, take $(k,0)$ and $(0,k)$ for $k=1,2,3,4$ and replace any one point by the origin. The line count drops from $18$ to $14$, giving $18/(8\cdot14)=9/56>4/25$.
+The minimum average fraction is $1/(nK_{n,q}^*)$. The conjectured constant $(n-2+2/n)^{-1}$ is sharp exactly for $2\le n\le 7$. For $n=8$, the sharp constant is $9/56$, exceeding the conjectured $4/25$ by $1/1400$.
 
 ## Equality cases
 
