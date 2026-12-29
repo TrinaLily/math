@@ -22,7 +22,7 @@ $$
 
 $$
 K_{n,q}^* =
-\left(n-2+\min\left\{\frac{2}{n},\frac{4}{\lfloor n^2/4\rfloor+2}\right\}\right)^{-1}.
+\left(n-2+\min\left\lbrace \frac{2}{n},\frac{4}{\lfloor n^2/4\rfloor+2}\right\rbrace\right)^{-1}.
 $$
 
 原图至少有一条直线时，前面所说的最小平均比例为 $1/(nK_{n,q}^*)$。猜想中的常数 $(n-2+2/n)^{-1}$ 恰好在 $2\le n\le 7$ 时最优。当 $n=8$ 时，最优常数是 $9/56$，比猜想给出的 $4/25$ 大 $1/1400$。

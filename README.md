@@ -22,7 +22,7 @@ For all integers $n,q\ge 2$, the sharp value is
 
 $$
 K_{n,q}^* =
-\left(n-2+\min\left\{\frac{2}{n},\frac{4}{\lfloor n^2/4\rfloor+2}\right\}\right)^{-1}.
+\left(n-2+\min\left\lbrace \frac{2}{n},\frac{4}{\lfloor n^2/4\rfloor+2}\right\rbrace\right)^{-1}.
 $$
 
 The minimum average fraction is $1/(nK_{n,q}^*)$. The conjectured constant $(n-2+2/n)^{-1}$ is sharp exactly for $2\le n\le 7$. For $n=8$, the sharp constant is $9/56$, exceeding the conjectured $4/25$ by $1/1400$.
