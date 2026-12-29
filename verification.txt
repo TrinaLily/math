@@ -1,0 +1,40 @@
+Local verification of the Lean sources
+
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib v4.24.0, using precompiled dependencies.
+Each project file was checked with lean -DwarningAsError=true in dependency order.
+Project output started empty. The external library search path contained only the dependency caches.
+
+Module results
+PASS LineCount/Counterexample.lean
+PASS LineCount/LineBound.lean
+PASS LineCount/Embed.lean
+PASS LineCount/SmallSharp.lean
+PASS LineCount/LargeSharp.lean
+PASS LineCount/Sharp.lean
+PASS LineCount/Rigidity.lean
+PASS LineCount/SmallCases.lean
+PASS LineCount.lean
+'KMLine.optimal_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMLine.optimal_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMLine.equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMLine.zero_equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMLine.conjecture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMLine.line_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMLine.euclidean_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMLine.count_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightPoints.lines_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SHA-256 of the checked sources and dependency specifications
+55482f5cfde2b73d96e7e9df9b56ade82b2e9ba965c2eb42158b6f502af12512  LineCount/Counterexample.lean
+6240e71df14f361a6c4b0924a41b3ea7645e004bc96fa6171be1dd5415d82796  LineCount/LineBound.lean
+f5df4960ec5d33af1881be633a7060c411ac12c3d84ba8e58444f614f8276e26  LineCount/Embed.lean
+52cdf78391abd9b9c202cadd8de1018a3d6b8366103fdb9d8f1f120ee28f8cb4  LineCount/SmallSharp.lean
+cf20a2e4a6b633cb4f303f4383c5fc0b59599ff82919cb67980d94bfacc70fe1  LineCount/LargeSharp.lean
+fe40bc6b2ce58c3b77092e0a80682f7db98b4c4eb5fe23b70133628f1cb8d81a  LineCount/Sharp.lean
+6bd5278cc3a8b478fdc7cd5e726b842ee750dd2d69bd5d70d0a317ecaa189ecc  LineCount/Rigidity.lean
+17dd42269e9b4c55bbb993e136cb5f40972b86507dfc2dbe67a0ee4041419869  LineCount/SmallCases.lean
+c19cb8ea4651f7dcc3b2c5bab51455367a84792734dd3bd0335485c00fd0ed04  LineCount.lean
+42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
+5f11e0f36d25d87a5e3440cfd8f8654bb5720e0b4106bf4e7090f950cac05734  lakefile.toml
+b13859bf0c83a1a005dcfacc76946ba03c4e0b65648ff096194525f88220b180  lake-manifest.json

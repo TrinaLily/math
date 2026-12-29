@@ -1,0 +1,13 @@
+.lake/
+*.olean
+*.ilean
+*.olean.*
+*.aux
+*.log
+*.fls
+*.out
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+.DS_Store
+Thumbs.db

@@ -1,0 +1,400 @@
+% Anonymous preprint. Compile twice with pdfLaTeX.
+% Leave local build times, file paths and build identifiers out of the PDF.
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+  \pdftrailerid{}
+  \pdfsuppressptexinfo=15
+\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=28mm,bottom=28mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{154B62}
+\definecolor{accent}{HTML}{A53B11}
+\hypersetup{
+  pdftitle={The sharp simplex constant for counting affine lines},
+  pdfauthor={},pdfsubject={Discrete geometry and n-distances},
+  colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\id}[1]{\texttt{\small #1}}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\pagestyle{myheadings}
+\markright{\small\scshape The sharp simplex constant for counting affine lines}
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries The sharp simplex constant for\\[3pt] counting affine lines\par}
+  \vspace{8pt}
+  {\small\scshape Anonymous preprint}
+\end{center}
+
+\begin{abstract}
+For an ordered tuple of $n$ points in $\R^q$, let $D$ count the distinct
+affine lines determined by its entries. We find the least constant bounding
+$D$ by a multiple of the sum of the $n$ line counts obtained by replacing
+one entry at a time by a common point. For every $q\ge2$, the value
+conjectured by Kiss and Marichal is sharp exactly when $2\le n\le7$.
+For $n\ge8$ the sharp constant is
+$\bigl(n-2+4/(\lfloor n^2/4\rfloor+2)\bigr)^{-1}$.
+Every extremal tuple with positive line count in this range consists of
+distinct points divided as evenly as possible between two lines meeting
+at the replacement point. We prove the bound by grouping indices along
+lines through that point. We classify all equality cases and formalize
+both results in Lean~4.
+\end{abstract}
+
+\section{The line count and the conjecture}\label{sec:intro}
+Fix integers $n,q\ge2$. For $X=(x_1,\ldots,x_n)\in(\R^q)^n$, write
+\[
+  \LL(X)=\{\,\operatorname{aff}\{x_i,x_j\}:1\le i<j\le n,\ x_i\ne x_j\,\},
+  \qquad D(X)=|\LL(X)|.
+\]
+Entries may repeat. Distinct parallel lines count separately. Given any
+$z\in\R^q$, write $X_i^z$ for the tuple obtained by replacing $x_i$ by
+$z$, and put $S(X,z)=\sum_{i=1}^n D(X_i^z)$. We seek the least real
+number $K_{n,q}^*$ such that
+\begin{equation}\label{eq:simplex}
+  D(X)\le K_{n,q}^*\,S(X,z)\qquad\text{for every }X\text{ and }z.
+\end{equation}
+
+This question belongs to the theory of $n$-distances introduced by Kiss,
+Marichal and Teheux~\cite{KMT}. An $n$-distance is a symmetric nonnegative
+function of $n$ arguments that vanishes exactly on constant tuples and
+satisfies the simplex inequality, that is, \eqref{eq:simplex} with
+multiplier~$1$. For the planar line count, Kiss and Marichal
+\cite[Table~1]{KM20} recorded the bounds
+\[
+  (n-2+2/n)^{-1}\le K_{n,2}^* < (n-2)^{-1}\qquad(n\ge3).
+\]
+They later conjectured that the lower bound gives the exact value for all
+$n,q\ge2$ \cite[\S6, p.~125, first item]{KM23}.
+
+\begin{theorem}[Sharp constant]\label{thm:main}
+For all integers $n,q\ge2$,
+\begin{equation}\label{eq:formula}
+  K_{n,q}^* =
+  \left(n-2+\min\left\{\frac{2}{n},
+             \frac{4}{\floor{n^2/4}+2}\right\}\right)^{-1}.
+\end{equation}
+The conjectured value is correct if and only if $2\le n\le7$.
+\end{theorem}
+
+The two terms in the minimum come from different configurations.
+They agree at $n=7$. The smallest counterexample has $n=8$,
+where the sharp constant is $9/56$ and the conjectured value is $4/25$.
+
+\newpage
+\section{Two configurations}\label{sec:examples}
+
+\paragraph{Points with no three collinear.}
+Take $n$ distinct points with no three collinear and let $z=x_1$.
+Kiss and Marichal use points on a circle~\cite[\S6]{KM23}. For the
+formal proof one may take $x_i=(i-1,(i-1)^2)$, since a line meets
+this parabola in at most two points. Every pair gives a different line.
+The first replacement changes nothing, and each of the others leaves
+$n-1$ distinct points. Thus, writing $D=D(X)$ and $S=S(X,z)$, we have
+\begin{equation}\label{eq:general}
+  D=\binom n2,\qquad
+  S=\binom n2+(n-1)\binom{n-1}{2},\qquad
+  \frac{S}{D}=n-2+\frac{2}{n}.
+\end{equation}
+
+\paragraph{Two intersecting lines.}
+For $n\ge4$ take two distinct lines through $z$. Choose
+$a=\floor{n/2}$ distinct points on the first and $b=\ceil{n/2}$ on the
+second, all different from $z$. There are $ab$ lines joining points on
+different lines. Each such join determines its two endpoints by intersection
+with the original lines. Replacing a point on the first line removes
+exactly $b$ joins, and replacing one on the second removes $a$. Both
+original lines remain, since each still contains $z$ and at least one
+other point. Consequently
+\begin{equation}\label{eq:axes}
+  D=ab+2,\qquad S=nD-2ab=(n-2)D+4,\qquad
+  \frac{S}{D}=n-2+\frac{4}{ab+2}.
+\end{equation}
+Here $ab=\floor{n^2/4}$. Both constructions can be realized in a plane,
+so the same ratios occur in every dimension $q\ge2$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=.90cm, line cap=round, line join=round]
+\foreach \offset in {0,7.25}{
+  \begin{scope}[shift={(\offset,0)}]
+    \draw[ink, line width=.85pt] (-.37,0)--(4.48,0) (0,-.35)--(0,4.42);
+    \foreach \i in {1,...,3}{
+      \foreach \j in {1,...,4}{
+        \draw[ink!68, line width=.52pt] (\i,0)--(0,\j);
+      }
+    }
+    \foreach \i in {1,...,3}{\fill[ink] (\i,0) circle[radius=2.1pt];}
+    \foreach \j in {1,...,4}{\fill[ink] (0,\j) circle[radius=2.1pt];}
+    \node[below left,inner sep=3pt] at (0,0) {$z$};
+  \end{scope}
+}
+\foreach \j in {1,...,4}{
+  \draw[accent,dash pattern=on 3.2pt off 1.8pt,line width=.8pt] (4,0)--(0,\j);
+  \fill[ink] (0,\j) circle[radius=2.1pt];
+}
+\draw[accent,fill=white,line width=.9pt] (0,0) circle[radius=2.2pt];
+\fill[accent] (4,0) circle[radius=2.45pt];
+\node[below, text=accent] at (4,0) {$x_i$};
+\fill[accent] (7.25,0) circle[radius=2.45pt];
+\node at (2.05,-.91) {\small $D(X)=2+4\cdot4=18$};
+\node at (9.26,-.91) {\small $D(X_i^z)=2+3\cdot4=14$};
+\end{tikzpicture}
+\caption{Replacing $(4,0)$ by the origin removes the four dashed joins.
+Each join is drawn between its intercepts. The open circle marks
+the replacement point before it enters the tuple.}\label{fig:eight}
+\end{figure}
+
+\paragraph{The first counterexample.}
+Set $n=8$ and take $(k,0)$ and $(0,k)$ for $1\le k\le4$, with $z=(0,0)$.
+Every replacement gives the same count as in Figure~\ref{fig:eight}. Hence
+\[
+  \frac{D}{S}=\frac{18}{8\cdot14}=\frac9{56}
+              =\frac4{25}+\frac1{1400}.
+\]
+It remains to bound $D/S$ for arbitrary tuples with $D>0$, allowing
+coincident entries and any choice of $z$.
+
+\newpage
+\section{Counting from the replacement point}\label{sec:count}
+
+Fix $X$ and $z$. A pair of distinct entries still determines its line
+after any replacement outside the pair. This accounts for at least
+$(n-2)D$ contributions to $S$. To measure the excess
+\[
+   E=S-(n-2)D,
+\]
+we group the entries according to the lines they determine with $z$.
+
+Let $A=\{i:x_i\ne z\}$, $M=|A|$, and
+$\RR=\{\operatorname{aff}\{z,x_i\}:i\in A\}$. Call the members of $\RR$
+\emph{radial lines}. For each $\ell\in\RR$, put
+\[
+  G_\ell=\{i\in A:x_i\in\ell\},\qquad
+  g_\ell=|G_\ell|,\qquad
+  \delta_\ell=\mathbf 1_{\{\ell\in\LL(X)\}},\qquad
+  e_\ell=\min\{g_\ell,2\}.
+\]
+The sets $G_\ell$ partition $A$ and count indices with multiplicity.
+In particular, $g_\ell\ge2$ can hold with $\delta_\ell=0$ if several
+entries coincide and $z$ is absent. Every line of $\LL(X)$ through $z$
+belongs to $\RR$. Write $\OO=\LL(X)\setminus\RR$ for the lines avoiding
+$z$. Then $D=|\OO|+\sum_{\ell\in\RR}\delta_\ell$.
+
+\begin{lemma}[Replacements]\label{lem:survival}
+For every $X$ and $z$,
+\begin{equation}\label{eq:survival}
+  E\ \ge\ \sum_{\ell\in\RR} e_\ell .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a line $L$, let $h(L)$ count the indices $i$ with $L\in\LL(X_i^z)$.
+The pair argument gives $h(L)\ge n-2$ for each $L\in\OO$. A radial line
+$\ell$ occurs after replacing $x_i$ whenever some $j\in G_\ell$ differs
+from $i$, since $z$ and $x_j$ then determine $\ell$. Thus $h(\ell)\ge n-1$
+if $g_\ell=1$, and $h(\ell)=n$ if $g_\ell\ge2$. In either case,
+\[
+   h(\ell)\ge (n-2)\delta_\ell+e_\ell .
+\]
+Adding over the disjoint families $\OO$ and $\RR$ gives
+$S\ge(n-2)D+\sum_{\ell\in\RR}e_\ell$.
+\end{proof}
+
+\begin{lemma}[Pairs]\label{lem:pairs}
+For every $X$ and $z$,
+\begin{equation}\label{eq:pairs}
+  D\ \le\ \sum_{\ell\in\RR}
+     \left(\delta_\ell+\frac{g_\ell(M-g_\ell)}{2}\right).
+\end{equation}
+Equality holds exactly when distinct unordered pairs of indices from
+different groups determine distinct lines.
+\end{lemma}
+\begin{proof}
+Every pair of indices from different groups determines a line avoiding
+$z$. Conversely, any line in $\OO$ is determined by two entries, both
+different from $z$ and necessarily in different groups. This gives a
+surjection from the set of unordered pairs across groups onto $\OO$.
+The sum $\sum_{\ell\in\RR}g_\ell(M-g_\ell)$ counts each such pair twice.
+Adding the radial lines already present gives \eqref{eq:pairs}, with
+equality precisely when the surjection is injective.
+\end{proof}
+
+\paragraph{How the examples attain both estimates.}
+In \eqref{eq:general} there are $n-1$ singleton groups and $E=n-1$.
+In \eqref{eq:axes} there are just two groups, both of size at least
+two, and $E=4$. In each construction every pair across groups has
+its own line. Thus both estimates are sharp in both examples. What
+distinguishes them is the number of lines per unit of excess, $D/E$,
+which equals $n/2$ in the first construction and $(ab+2)/4$ in the second.
+
+\newpage
+\section{Optimality and equality}\label{sec:proof}
+Put
+\[
+  B=\floor{n^2/4},\qquad C=\max\left\{\frac n2,\frac{B+2}{4}\right\}.
+\]
+Direct calculation gives $B+2<2n$ for $2\le n\le6$ and $B+2=2n$ at
+$n=7$. For $n\ge8$ we have $n^2/4\ge2n$, so $B+2>2n$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We claim that each summand of \eqref{eq:pairs} satisfies
+\begin{equation}\label{eq:local}
+   \delta_\ell+\tfrac12 g_\ell(M-g_\ell)\ \le\ C e_\ell.
+\end{equation}
+If $g_\ell=1$ and $\delta_\ell=0$, the left side is at most
+$(n-1)/2<C$. If $g_\ell=1$ and $\delta_\ell=1$, one of the two distinct
+entries determining $\ell$ must be $z$. Hence $M\le n-1$, and the left
+side is at most $1+(n-2)/2=n/2\le C$.
+
+If $g_\ell\ge2$, the nonnegative integers $g_\ell$ and $M-g_\ell$ sum
+to $M\le n$. The identity
+\[
+   4g_\ell(M-g_\ell)=M^2-(M-2g_\ell)^2
+\]
+bounds their product by $B$. Thus the left side of \eqref{eq:local} is at most
+$1+B/2\le2C$. This proves \eqref{eq:local}. Lemmas~\ref{lem:survival}
+and~\ref{lem:pairs} now give
+\[
+  D\le C\sum_{\ell\in\RR} e_\ell\le CE,\qquad
+  S\ge\left(n-2+\frac1C\right)D .
+\]
+The last coefficient is positive. Its reciprocal is the right side of
+\eqref{eq:formula}, and is attained as $D/S$ by \eqref{eq:general}
+for $n\le7$ and by \eqref{eq:axes} for $n\ge7$.
+\end{proof}
+
+\begin{theorem}[Equality cases]\label{thm:cases}
+Suppose $D(X)>0$. Equality in \eqref{eq:simplex} holds if and only if
+one of the following conditions holds.
+\begin{enumerate}
+\item[(i)] $2\le n\le7$, the entries are distinct with no three collinear,
+and $z$ is one of them.
+\item[(ii)] $n\ge7$, the entries are distinct and different from $z$, and
+two distinct lines through $z$ contain $\floor{n/2}$ and $\ceil{n/2}$
+entries, respectively.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Sufficiency follows from Section~\ref{sec:examples}. Equality requires
+equality in \eqref{eq:pairs} and in every instance of \eqref{eq:local}.
+Since $D>0$, there is at least one group.
+
+A singleton group forces $\delta_\ell=1$, $M=n-1$ and $C=n/2$, hence
+$n\le7$. A larger group forces $\delta_\ell=1$, $C=(B+2)/4$ and
+$g_\ell(M-g_\ell)=B$, hence $n\ge7$. Since $\floor{(n-1)^2/4}<B$, this requires $M=n$.
+The product identity then gives $|n-2g_\ell|\le1$. Thus the two types cannot
+coexist, even at $n=7$.
+
+In the singleton case, $z$ occurs once and all other entries are distinct.
+A collinear triple through $z$ would violate the singleton condition.
+A triple away from $z$ would violate injectivity in Lemma~\ref{lem:pairs}.
+In the other case every group has size $\floor{n/2}$ or $\ceil{n/2}$,
+so there are exactly two groups, as
+$\ceil{n/2}<n<3\floor{n/2}$. Repeated entries in
+either group would give the same join with an entry in the other group,
+again contradicting injectivity.
+\end{proof}
+
+\noindent
+If $D=0$, all entries coincide. Replacing one entry by a different point
+gives one line, so equality holds exactly when $z$ is the common value.
+
+\newpage
+\section{Formal verification}\label{sec:lean}
+
+The accompanying source uses Lean~4.24.0~\cite{Lean} and Mathlib
+\id{v4.24.0}~\cite{mathlib}. The entry point is \id{LineCount.lean}.
+All theorem names below are in the namespace \id{KMLine} unless otherwise
+indicated.
+
+\paragraph{Definitions.}
+The formal tuple is a function from \id{Fin n} to a real vector space.
+The finite set \id{lines X} is the image of all ordered pairs of indices
+with distinct values under the map taking a pair to its affine span.
+Taking an image removes duplicates, including the two orders of each
+pair. The operation \id{Function.update X i z} represents $X_i^z$.
+
+\paragraph{Integer inequality.}
+The theorem \id{line\_bound} holds in every real vector space. To avoid
+division in the counting argument, it uses the natural number
+$W=4C=\max\{2n,\floor{n^2/4}+2\}$ and proves
+\[
+       \big((n-2)W+4\big)D(X)\le W S(X,z).
+\]
+The lemmas \id{radial\_hits} and \id{off\_hits} give the bounds on $h$,
+\id{cross\_bound} counts ordered pairs across groups, and
+\id{group\_bound} proves \eqref{eq:local} after multiplication by four.
+
+\paragraph{Sharpness and equality.}
+For Euclidean space, \id{Valid n q K} quantifies over all $X$ and $z$
+in \eqref{eq:simplex} with multiplier $K$. The theorem \id{optimal\_lines}
+identifies the set of valid multipliers as the closed ray with left endpoint
+\eqref{eq:formula}. The theorem \id{euclidean\_sharp} exhibits equality
+with $D>0$, and \id{conjecture\_iff} gives the threshold. The statement
+\id{equality\_iff} formalizes Theorem~\ref{thm:cases}, and
+\id{zero\_equality\_iff} handles $D=0$. Independently,
+\id{EightPoints.lines\_counterexample} verifies the eight-point example
+by exact computation on intercept labels. The proof establishes that
+distinct labels represent distinct affine lines.
+
+\paragraph{Reproducibility.}
+The repository contains the toolchain specification, dependency manifest
+and build instructions. The entry point reports the axioms of the main
+results. Each report lists only \id{propext}, \id{Classical.choice}
+and \id{Quot.sound}.
+
+\medskip
+\noindent\small\emph{Disclosure.}
+OpenAI Codex was used to develop the mathematical arguments,
+write the Lean proofs and draft this manuscript.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+
+\bibitem{KM20}
+G. Kiss and J.-L. Marichal,
+On the best constants associated with $n$-distances,
+\emph{Acta Math. Hungar.} \textbf{161} (2020), 341--365.
+\doi{10.1007/s10474-020-01023-8}. \arxiv{1907.06586}.
+
+\bibitem{KM23}
+G. Kiss and J.-L. Marichal,
+Nonstandard $n$-distances based on certain geometric constructions,
+\emph{Beitr. Algebra Geom.} \textbf{64} (2023), 107--126.
+\doi{10.1007/s13366-022-00623-5}. \arxiv{2110.06807}.
+
+\bibitem{KMT}
+G. Kiss, J.-L. Marichal and B. Teheux,
+A generalization of the concept of distance based on the simplex inequality,
+\emph{Beitr. Algebra Geom.} \textbf{59} (2018), 247--266.
+\doi{10.1007/s13366-018-0379-5}. \arxiv{1611.07826}.
+
+\bibitem{mathlib}
+The mathlib Community, The Lean mathematical library,
+in \emph{Proc. 9th ACM SIGPLAN Conference on Certified Programs and Proofs},
+ACM, 2020, 367--381. \doi{10.1145/3372885.3373824}.
+
+\bibitem{Lean}
+L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming
+language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in
+Computer Science \textbf{12699}, Springer, 2021, 625--635.
+\doi{10.1007/978-3-030-79876-5_37}.
+\end{thebibliography}
+\end{document}
