@@ -6,9 +6,15 @@
 
 Make $n$ copies of a configuration of $n$ points. Move a different point in each copy to the same target, then count the distinct lines in each copy. How small can the average count be as a fraction of the original count?
 
-The conjectured minimum holds for two through seven points. With eight points the answer changes. Place four points on each of two intersecting lines, leaving the intersection empty. Moving any point to the intersection reduces the count from 18 to 14. The fraction $7/9$ falls just below the conjectured $25/32$. [Figure 1 in the paper](paper/line-count.pdf#page=2) shows which lines disappear.
+**This paper determines the exact optimal constant and classifies every equality case** for all point counts $n\ge 2$ and dimensions $q\ge 2$. Both results are formalized in [Lean 4](LineCount.lean).
 
-## Main result
+## From a counterexample to the sharp bound
+
+The [eight-point counterexample recorded by aggie7375](https://github.com/aggie7375/solved-conjectures/blob/3d8a324bf03fda28b5eda27a40e60363caba65b5/solutions/kiss-marichal-number-of-lines/PROOF.md) disproves the conjecture of Kiss and Marichal. Place four points on each of two intersecting lines, leaving the intersection empty. Moving any one point to the intersection reduces the count from 18 to 14. The fraction $7/9$ falls just below the conjectured $25/32$. [Figure 1](paper/line-count.pdf#page=2) shows the four lines that disappear.
+
+This example shows that the planar constant must be **at least** $9/56$. We prove that $9/56$ **suffices** for every eight-point tuple and every target in every dimension $q\ge 2$. The general proof groups the points by the lines they determine with the target and tracks when the counting inequalities become equalities.
+
+## [Theorem 1](paper/line-count.pdf#page=1) · Exact optimal constant
 
 For a tuple $X=(x_1,\ldots,x_n)$ in $\mathbb{R}^q$, let $D(X)$ be the number of distinct affine lines spanned by pairs of different points. Entries may repeat. Write $X_i^z$ for the tuple obtained by replacing $x_i$ with the same point $z$ for each choice of $i$.
 
@@ -25,9 +31,9 @@ K_{n,q}^* =
 \left(n-2+\min\left\lbrace \frac{2}{n},\frac{4}{\lfloor n^2/4\rfloor+2}\right\rbrace\right)^{-1}.
 $$
 
-The minimum average fraction is $1/(nK_{n,q}^*)$. The conjectured constant $(n-2+2/n)^{-1}$ is sharp exactly for $2\le n\le 7$. For $n=8$, the sharp constant is $9/56$, exceeding the conjectured $4/25$ by $1/1400$.
+For $D(X)>0$, the minimum average fraction is $1/(nK_{n,q}^*)$. The conjectured constant $(n-2+2/n)^{-1}$ is sharp exactly for $2\le n\le 7$. At $n=8$ the sharp constant exceeds the conjectured $4/25$ by $1/1400$.
 
-## Equality cases
+## [Theorem 4](paper/line-count.pdf#page=4) · Complete equality classification
 
 Assume $D(X)>0$. The following list is exhaustive.
 
@@ -91,5 +97,7 @@ The figure and references are part of the source file.
 ## Provenance
 
 The question appears in G. Kiss and J.-L. Marichal, [*Nonstandard n-distances based on certain geometric constructions*](https://doi.org/10.1007/s13366-022-00623-5), *Beiträge zur Algebra und Geometrie* **64** (2023), 107–126, §6, p. 125.
+
+The earlier counterexample and its [Lean proof](https://github.com/aggie7375/solved-conjectures/blob/3d8a324bf03fda28b5eda27a40e60363caba65b5/solutions/kiss-marichal-number-of-lines/lean/Lines.lean) appear in aggie7375, *Eight points on two axes*, [solved-conjectures, commit 3d8a324](https://github.com/aggie7375/solved-conjectures/commit/3d8a324bf03fda28b5eda27a40e60363caba65b5), 18 December 2026. That proof counts lines by their incident point indices. The check in this repository uses axis intercepts.
 
 This is an anonymous preprint. OpenAI Codex was used to develop the arguments, write the Lean proofs and draft the manuscript. The Lean checks establish the formal statements. They do not establish publication priority or constitute peer review.

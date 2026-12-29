@@ -6,9 +6,15 @@
 
 把一幅有 $n$ 个点的图复制成 $n$ 份。每份只移动一个点，让每个点都恰好有一次机会移到同一个目标位置。重新数出各图中的直线，重合的直线只算一次。新图的平均直线数，最少能达到原图的几分之几？
 
-当点数为 2 到 7 时，原猜想给出的比例确实最低。到了 8 个点，答案发生了变化。在两条相交直线上各放 4 个点，交点留空。把任意一个点移到交点，直线数都从 18 降到 14。所得比例 $7/9$ 略低于猜想给出的 $25/32$。[论文图 1](paper/line-count.pdf#page=2) 标出了消失的四条直线。
+**本文求出了精确的最优常数，并完整刻画了所有取等情形。** 两项结论适用于任意点数 $n\ge 2$ 和任意维数 $q\ge 2$，均已用 [Lean 4](LineCount.lean) 形式化证明。
 
-## 主要结论
+## 从八点反例到最优常数
+
+[aggie7375 仓库中已有的八点反例](https://github.com/aggie7375/solved-conjectures/blob/3d8a324bf03fda28b5eda27a40e60363caba65b5/solutions/kiss-marichal-number-of-lines/PROOF.md) 推翻了 Kiss 与 Marichal 的猜想。在两条相交直线上各放 4 个点，交点留空。把任意一个点移到交点，直线数都从 18 降到 14。所得比例 $7/9$ 略低于猜想给出的 $25/32$。[论文图 1](paper/line-count.pdf#page=2) 标出了消失的四条直线。
+
+这个例子说明，平面上八个点的常数**至少为** $9/56$。本文证明，在任意维数 $q\ge 2$ 下，无论八个点如何排列、目标位置如何选取，取 $9/56$ **就足够了**。对于一般的点数，我们按照各点与目标位置确定的直线分组，再逐步分析计数不等式何时取等。
+
+## [定理 1](paper/line-count.pdf#page=1) · 精确最优常数
 
 设 $X=(x_1,\ldots,x_n)$ 是 $\mathbb{R}^q$ 中的有序点列，允许点重合。用 $D(X)$ 表示由其中任意两个不同位置的点确定的不同仿射直线数。记 $X_i^z$ 为把第 $i$ 个点 $x_i$ 替换为 $z$ 后得到的点列。
 
@@ -25,9 +31,9 @@ K_{n,q}^* =
 \left(n-2+\min\left\lbrace \frac{2}{n},\frac{4}{\lfloor n^2/4\rfloor+2}\right\rbrace\right)^{-1}.
 $$
 
-原图至少有一条直线时，前面所说的最小平均比例为 $1/(nK_{n,q}^*)$。猜想中的常数 $(n-2+2/n)^{-1}$ 恰好在 $2\le n\le 7$ 时最优。当 $n=8$ 时，最优常数是 $9/56$，比猜想给出的 $4/25$ 大 $1/1400$。
+原图至少有一条直线时，最小平均比例为 $1/(nK_{n,q}^*)$。猜想中的常数 $(n-2+2/n)^{-1}$ 恰好在 $2\le n\le 7$ 时最优。当 $n=8$ 时，最优常数比猜想给出的 $4/25$ 大 $1/1400$。
 
-## 等号情形
+## [定理 4](paper/line-count.pdf#page=4) · 完整等号分类
 
 若 $D(X)>0$，所有能达到等号的配置如下。
 
@@ -93,5 +99,7 @@ pdflatex -halt-on-error line-count.tex
 ## 问题出处与说明
 
 原猜想见 G. Kiss 与 J.-L. Marichal 的 [*Nonstandard n-distances based on certain geometric constructions*](https://doi.org/10.1007/s13366-022-00623-5)，发表于 *Beiträge zur Algebra und Geometrie* 第 **64** 卷（2023 年），第 107–126 页。直线数量猜想位于第 125 页第 6 节第一项。
+
+八点反例及其 [Lean 证明](https://github.com/aggie7375/solved-conjectures/blob/3d8a324bf03fda28b5eda27a40e60363caba65b5/solutions/kiss-marichal-number-of-lines/lean/Lines.lean) 见 aggie7375 的 *Eight points on two axes*，收录于 [solved-conjectures 仓库的提交 3d8a324](https://github.com/aggie7375/solved-conjectures/commit/3d8a324bf03fda28b5eda27a40e60363caba65b5)（2026 年 12 月 18 日）。该证明用每条直线所经过的点的索引集合来区分直线。本仓库用坐标轴截距核验同一反例。
 
 本论文为匿名预印本。数学论证、Lean 证明和论文撰写使用了 OpenAI Codex。Lean 检查确认了形式化命题的证明通过验证。学术优先权和同行评审需要另行确认。

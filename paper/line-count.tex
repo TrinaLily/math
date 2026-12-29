@@ -44,18 +44,17 @@
 \end{center}
 
 \begin{abstract}
-For an ordered tuple of $n$ points in $\R^q$, let $D$ count the distinct
-affine lines determined by its entries. We find the least constant bounding
-$D$ by a multiple of the sum of the $n$ line counts obtained by replacing
-one entry at a time by a common point. For every $q\ge2$, the value
-conjectured by Kiss and Marichal is sharp exactly when $2\le n\le7$.
-For $n\ge8$ the sharp constant is
-$\bigl(n-2+4/(\lfloor n^2/4\rfloor+2)\bigr)^{-1}$.
-Every extremal tuple with positive line count in this range consists of
-distinct points divided as evenly as possible between two lines meeting
-at the replacement point. We prove the bound by grouping indices along
-lines through that point. We classify all equality cases and formalize
-both results in Lean~4.
+We determine the sharp simplex constant for the number of distinct affine
+lines spanned by an $n$-tuple in $\R^q$ and classify all equality cases
+for every $n,q\ge2$. An earlier eight-point counterexample to a conjecture
+of Kiss and Marichal gives a lower bound of $9/56$ in the plane. We prove
+that $K_{8,q}^*=9/56$ in every dimension $q\ge2$. The conjectured
+constant is optimal exactly for $2\le n\le7$. For $n\ge8$ the
+sharp constant is $\bigl(n-2+4/(\lfloor n^2/4\rfloor+2)\bigr)^{-1}$.
+In this range every extremal tuple with positive line count consists of
+distinct points split as evenly as possible between two lines meeting at
+the replacement point. Both the formula and the classification are
+formalized in Lean~4.
 \end{abstract}
 
 \section{The line count and the conjecture}\label{sec:intro}
@@ -84,6 +83,12 @@ multiplier~$1$. For the planar line count, Kiss and Marichal
 They later conjectured that the lower bound gives the exact value for all
 $n,q\ge2$ \cite[\S6, p.~125, first item]{KM23}.
 
+The eight-point example recorded in the repository of
+\texttt{aggie7375}~\cite{Eight} disproves this conjecture by showing that
+$K_{8,2}^*\ge9/56>4/25$. To establish equality one must bound the ratio
+$D/S$ for every tuple with $D>0$ and every replacement point. We obtain
+this upper bound as part of a formula valid for all $n,q\ge2$.
+
 \begin{theorem}[Sharp constant]\label{thm:main}
 For all integers $n,q\ge2$,
 \begin{equation}\label{eq:formula}
@@ -94,9 +99,9 @@ For all integers $n,q\ge2$,
 The conjectured value is correct if and only if $2\le n\le7$.
 \end{theorem}
 
-The two terms in the minimum come from different configurations.
-They agree at $n=7$. The smallest counterexample has $n=8$,
-where the sharp constant is $9/56$ and the conjectured value is $4/25$.
+Theorem~\ref{thm:cases} identifies all extremizers with positive line count.
+The two families in Section~\ref{sec:examples} exhaust the possibilities,
+and both are extremal precisely at $n=7$.
 
 \newpage
 \section{Two configurations}\label{sec:examples}
@@ -157,20 +162,21 @@ so the same ratios occur in every dimension $q\ge2$.
 \node at (2.05,-.91) {\small $D(X)=2+4\cdot4=18$};
 \node at (9.26,-.91) {\small $D(X_i^z)=2+3\cdot4=14$};
 \end{tikzpicture}
-\caption{Replacing $(4,0)$ by the origin removes the four dashed joins.
-Each join is drawn between its intercepts. The open circle marks
-the replacement point before it enters the tuple.}\label{fig:eight}
+\caption{The eight-point configuration from~\cite{Eight}. Replacing $(4,0)$
+by the origin removes the four dashed joins. The open circle marks the
+replacement point before it enters the tuple.}\label{fig:eight}
 \end{figure}
 
-\paragraph{The first counterexample.}
-Set $n=8$ and take $(k,0)$ and $(0,k)$ for $1\le k\le4$, with $z=(0,0)$.
+\paragraph{The eight-point lower bound.}
+At $n=8$, the two-line construction recovers the example
+in~\cite{Eight}. Take $(k,0)$ and $(0,k)$ for $1\le k\le4$, with $z=(0,0)$.
 Every replacement gives the same count as in Figure~\ref{fig:eight}. Hence
 \[
   \frac{D}{S}=\frac{18}{8\cdot14}=\frac9{56}
               =\frac4{25}+\frac1{1400}.
 \]
-It remains to bound $D/S$ for arbitrary tuples with $D>0$, allowing
-coincident entries and any choice of $z$.
+To prove optimality, we must bound $D/S$ from above for \emph{every}
+tuple with $D>0$ and every $z$, allowing repeated entries.
 
 \newpage
 \section{Counting from the replacement point}\label{sec:count}
@@ -349,10 +355,9 @@ identifies the set of valid multipliers as the closed ray with left endpoint
 \eqref{eq:formula}. The theorem \id{euclidean\_sharp} exhibits equality
 with $D>0$, and \id{conjecture\_iff} gives the threshold. The statement
 \id{equality\_iff} formalizes Theorem~\ref{thm:cases}, and
-\id{zero\_equality\_iff} handles $D=0$. Independently,
-\id{EightPoints.lines\_counterexample} verifies the eight-point example
-by exact computation on intercept labels. The proof establishes that
-distinct labels represent distinct affine lines.
+\id{zero\_equality\_iff} handles $D=0$. The Lean proof in~\cite{Eight}
+counts lines by the sets of indices incident with them. Our check of the
+same example, \id{EightPoints.lines\_counterexample}, uses axis intercepts.
 
 \paragraph{Reproducibility.}
 The repository contains the toolchain specification, dependency manifest
@@ -367,6 +372,14 @@ write the Lean proofs and draft this manuscript.
 
 \begin{thebibliography}{9}
 \setlength{\itemsep}{4pt}
+
+\bibitem{Eight}
+\texttt{aggie7375},
+\href{https://github.com/aggie7375/solved-conjectures/blob/3d8a324bf03fda28b5eda27a40e60363caba65b5/solutions/kiss-marichal-number-of-lines/PROOF.md}{\emph{Eight points on two axes}},
+in \texttt{solved-conjectures}, GitHub,
+\href{https://github.com/aggie7375/solved-conjectures/commit/3d8a324bf03fda28b5eda27a40e60363caba65b5}{commit \texttt{3d8a324}},
+18 December 2026.
+\href{https://github.com/aggie7375/solved-conjectures/blob/3d8a324bf03fda28b5eda27a40e60363caba65b5/solutions/kiss-marichal-number-of-lines/lean/Lines.lean}{Lean formalization of the counterexample}.
 
 \bibitem{KM20}
 G. Kiss and J.-L. Marichal,
